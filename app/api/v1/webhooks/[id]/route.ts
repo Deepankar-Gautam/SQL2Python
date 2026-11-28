@@ -1,0 +1,2 @@
+import { deleteWebhook, error, json, listWebhooks, owner } from '@/lib/server';
+export async function DELETE(req:Request,{params}:{params:Promise<{id:string}>}){const a=await owner(req);if(a.error)return a.error;const id=(await params).id;if(!(await listWebhooks(a.hash!)).some(w=>w.id===id))return error('not_found','Webhook not found',404);await deleteWebhook(id);return new Response(null,{status:204});}

@@ -1,0 +1,2 @@
+import { error, getConversion, json, owner } from '@/lib/server';
+export async function GET(req:Request,{params}:{params:Promise<{id:string}>}){const a=await owner(req);if(a.error)return a.error;const c=await getConversion((await params).id);if(!c||c.owner!==a.hash)return error('not_found','Conversion not found',404);return json({id:c.id,python_code:c.python_code,explanation:c.explanation,model:c.model,created_at:c.created_at});}

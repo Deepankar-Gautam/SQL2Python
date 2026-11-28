@@ -1,0 +1,9 @@
+{
+  "name": "sql-to-python",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {"dev":"next dev","build":"next build","start":"next start","lint":"next lint","typecheck":"tsc --noEmit"},
+  "engines": {"node": ">=24.19.0"},
+  "dependencies": {"@upstash/redis":"latest","next":"latest","react":"latest","react-dom":"latest"},
+  "devDependencies": {"@tailwindcss/postcss":"latest","@types/node":"latest","@types/react":"latest","@types/react-dom":"latest","autoprefixer":"latest","postcss":"latest","tailwindcss":"latest","typescript":"latest"}
+}

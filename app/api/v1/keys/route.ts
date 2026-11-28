@@ -1,0 +1,2 @@
+import { error, id, json, rawKey, saveKey } from '@/lib/server';
+export async function POST(req:Request){ if(req.headers.get('x-admin-secret')!==process.env.ADMIN_SECRET) return error('forbidden','x-admin-secret is invalid',403); let b; try{b=await req.json();}catch{return error('malformed_json','Body must be valid JSON',400)} if(typeof b?.name!=='string'||!b.name.trim()) return error('validation_error','name is required',422); const key=rawKey(); await saveKey(key,b.name.trim()); return json({id:id(),key,name:b.name.trim()},201); }
