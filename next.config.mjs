@@ -2,6 +2,6 @@
 const nextConfig = {
   reactStrictMode: true,
   agentRules: false,
-  distDir: '.next-clean',
+  distDir: process.env.NODE_ENV === 'development' ? '.next-clean' : '.next',
 };
 export default nextConfig;
