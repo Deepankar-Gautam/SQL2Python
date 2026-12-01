@@ -1,7 +1,7 @@
 const examples = [
   ['GET /health', false, undefined, '{"status":"ok"}', 'curl.exe http://localhost:3000/api/v1/health'],
   ['POST /keys', true, '{"name":"local demo"}', '{"id":"…","key":"sk_…","name":"local demo"}', 'curl.exe -X POST http://localhost:3000/api/v1/keys'],
-  ['POST /convert', true, '{"sql":"SELECT name, AVG(marks) FROM students GROUP BY name","schema":"students(id, name, marks)"}', '{"id":"…","python_code":"…","explanation":["GROUP BY → groupby"],"model":"gemini-2.5-flash","created_at":"…"}', 'curl.exe -X POST http://localhost:3000/api/v1/convert -H "x-api-key: sk_…"'],
+  ['POST /convert', true, '{"sql":"SELECT name, AVG(marks) FROM students GROUP BY name","schema":"students(id, name, marks)"}', '{"id":"…","session_id":"…","python_code":"…","explanation":["GROUP BY → groupby"],"errors":[],"statement_types":["SELECT"],"model":"gemini-flash-latest","created_at":"…"}', 'curl.exe -X POST http://localhost:3000/api/v1/convert -H "x-api-key: sk_…"'],
   ['GET /conversions/{id}', true, undefined, undefined, 'curl.exe http://localhost:3000/api/v1/conversions/ID -H "x-api-key: sk_…"'],
   ['POST /webhooks', true, '{"url":"https://example.com/hook","events":["conversion.completed"]}', '{"id":"…","url":"…","secret":"shown once"}', 'curl.exe -X POST http://localhost:3000/api/v1/webhooks -H "x-api-key: sk_…"'],
   ['GET /webhooks and DELETE /webhooks/{id}', true, undefined, undefined, 'curl.exe http://localhost:3000/api/v1/webhooks -H "x-api-key: sk_…"']

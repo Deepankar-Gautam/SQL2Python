@@ -2,5 +2,6 @@
 const nextConfig = {
   reactStrictMode: true,
   agentRules: false,
+  distDir: '.next-clean',
 };
 export default nextConfig;
